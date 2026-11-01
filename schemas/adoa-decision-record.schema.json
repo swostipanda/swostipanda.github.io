@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://swostipanda.github.io/schemas/adoa-decision-record.schema.json#v1.1.0",
-  "title": "Agent Delegation-of-Authority (A-DoA) Decision Record Schema v1.1.0",
+  "$id": "https://swostipanda.github.io/schemas/adoa-decision-record.schema.json",
+  "title": "Agent Delegation-of-Authority (A-DoA) Decision Record Schema v1.2.0",
   "description": "Audit-grade decision record schema for autonomous AI agent actions across Autonomy Tiers T0-T3 and Runtime Suspension Triggers ST-01..ST-05 (Swosti Panda, 2026, CC BY 4.0, DOI: 10.5281/zenodo.23275115).",
   "type": "object",
   "required": [
@@ -11,6 +11,7 @@
     "model_version",
     "policy_version",
     "autonomy_tier",
+    "decision_outcome",
     "action_type",
     "resolved_action_digest",
     "blast_radius_usd",
@@ -30,7 +31,8 @@
     "timestamp_utc": {
       "type": "string",
       "format": "date-time",
-      "description": "ISO 8601 UTC timestamp of the gate evaluation."
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|\\+00:00)$",
+      "description": "ISO 8601 UTC timestamp of the gate evaluation (must carry explicit Z or +00:00 UTC offset)."
     },
     "agent_id": {
       "type": "string",
@@ -48,6 +50,23 @@
       "type": "string",
       "enum": ["T0_OBSERVE", "T1_HUMAN_APPROVAL_REQUIRED", "T2_BOUNDED_AUTO_EXECUTE", "T3_PROHIBITED"],
       "description": "Evaluated A-DoA autonomy tier (or gating mode) at decision time."
+    },
+    "decision_outcome": {
+      "type": "string",
+      "enum": [
+        "APPROVED",
+        "APPROVED_WITH_MODIFICATION",
+        "DENIED",
+        "ESCALATED_T1",
+        "HOLD_PENDING_RECONCILIATION",
+        "CIRCUIT_BREAKER_TRIP",
+        "CIRCUIT_BREAKER_RESET"
+      ],
+      "description": "Explicit gate decision outcome, distinguishing normal releases from modifications, denials, holds, and circuit-breaker trip/reset events."
+    },
+    "modification_ref": {
+      "type": "string",
+      "description": "Prior decision_id or action digest when decision_outcome is APPROVED_WITH_MODIFICATION."
     },
     "action_type": {
       "type": "string",
@@ -95,8 +114,7 @@
         },
         "tripped_trigger": {
           "type": "string",
-          "enum": ["NONE", "ST-01", "ST-02", "ST-03", "ST-04", "ST-05"],
-          "description": "ST-01: Aggregate Blast-Radius Exhaustion (>=80% ceiling); ST-02: Human Override/Rejection Spike; ST-03: Upstream Tool/Payload Schema Drift; ST-04: Grounding/Mandate State Deficit; ST-05: Downstream Execution/outcome-unknown Spike."
+          "enum": ["NONE", "ST-01", "ST-02", "ST-03", "ST-04", "ST-05"]
         },
         "triggers_evaluated": {
           "type": "array",
@@ -121,11 +139,12 @@
     },
     "schema_version": {
       "type": "string",
-      "const": "1.1.0"
+      "const": "1.2.0"
     },
     "schema_sha256": {
       "type": "string",
-      "description": "SHA-256 digest of the schema bytes this record was validated against."
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "64-character lowercase hex SHA-256 digest of the schema bytes this record was validated against."
     }
   }
 }
