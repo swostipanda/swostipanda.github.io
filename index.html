@@ -1368,7 +1368,7 @@ table.spec-table code {
               <tr>
                 <td><code>ST-03</code></td>
                 <td><strong>Upstream Tool / Payload Schema Drift</strong></td>
-                <td>Any change to <code>model_version</code>, prompt template, <code>policy_version</code>, or downstream ERP/API schema digest (<code>schema_sha256</code>).</td>
+                <td><td>Unannounced schema changes, null-rate spikes, or validation errors in upstream tool responses immediately downgrade affected tools to read-only pending verification.</td>
                 <td>Immediate downgrade by at least 1 tier until golden-set evaluation passes against the new version digest.</td>
               </tr>
               <tr>
