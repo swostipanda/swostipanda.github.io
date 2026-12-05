@@ -14,6 +14,7 @@ Verified Implementations & Conformance Suites
  · PR #46
  · gateway PR #27
 	Oct–Nov 2026
+2	TheAICompanyLabs / RCF (getrcf.dev) (@SarveshShukla23)	Open-source Go L7 MCP runtime firewall & MI-24 verifier	v1.1.0 & v1.2.0 (ST-01..ST-05, 31/31 v1.1.0 + 50/50 v1.2.0 ScopeBlind conformance, --export-mi24)	https://github.com/TheAICompanyLabs/mcp-proxy-open-source/releases/tag/v1.2.0	Dec 2026
 Standards & Working-Group Activity
 FINOS AI Governance Framework (finos/ai-governance-framework): PR #412
  (mi-24 runtime circuit-breaker triggers ST-01..ST-05 & decision-record schema; reviewed & labeled governance-needed, presented Oct 21, 2026).
